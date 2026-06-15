@@ -1,0 +1,7 @@
+node_modules
+.astro
+dist
+outputs
+work
+pnpm-debug.log*
+*.log

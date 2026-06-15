@@ -1,0 +1,219 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { company } from "../data/site.js";
+import { catalogCategories, catalogProducts } from "../data/catalog.js";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: `Каталог товаров - ${company.name}`,
+  description:
+    "Каталог технических материалов и комплектующих с поиском по товарам и фильтрацией по категориям.",
+  publisher: {
+    "@type": "Organization",
+    name: company.name,
+  },
+};
+
+const totalProducts = catalogProducts.length;
+---
+
+<MainLayout
+  active="catalog"
+  title="Каталог товаров"
+  description="Каталог товаров компании с поиском по позициям и фильтрацией по категориям."
+  schema={schema}
+>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-panel reveal">
+        <h1>Каталог товаров</h1>
+        <p class="lead">
+          Выбирайте нужную категорию, ищите позиции по названию, ГОСТ, марке и формату поставки,
+          а затем открывайте товарные страницы с характеристиками и условиями заказа.
+        </p>
+        <div class="pill-row">
+          {catalogCategories.map((category) => (
+            <a class="pill-link" href={`/catalog?category=${category.slug}`} data-filter-link={category.slug}>
+              {category.shortTitle}
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-layout">
+      <aside class="sidebar reveal">
+        <h2>Категории</h2>
+        <a class="sidebar-link" href="/catalog" data-filter-link="all">
+          <strong>Все категории</strong>
+          <span>Показать все доступные товары в каталоге</span>
+        </a>
+        {catalogCategories.map((category) => (
+          <a class="sidebar-link" href={`/catalog?category=${category.slug}`} data-filter-link={category.slug}>
+            <strong>{category.title}</strong>
+            <span>{category.description}</span>
+          </a>
+        ))}
+      </aside>
+
+      <div class="catalog-main">
+        <div class="catalog-toolbar reveal">
+          <label class="catalog-toolbar__field catalog-toolbar__search-field">
+            <input
+              id="catalog-search"
+              class="catalog-search-input"
+              type="search"
+              placeholder="Например, паронит ПОН-Б, рукава ГОСТ 10362-76 или КАОН"
+              autocomplete="off"
+            />
+          </label>
+          <label class="catalog-toolbar__field catalog-toolbar__select-field">
+            <select id="catalog-category" class="catalog-category-select">
+              <option value="all">Все категории</option>
+              {catalogCategories.map((category) => (
+                <option value={category.slug}>{category.title}</option>
+              ))}
+            </select>
+          </label>
+          <a class="catalog-toolbar__action" href={company.maxLink} target="_blank" rel="noreferrer">
+            Написать в MAX
+          </a>
+        </div>
+
+        <p class="catalog-results reveal" id="catalog-results">
+          Показано {totalProducts} из {totalProducts} товаров.
+        </p>
+
+        <div class="catalog-grid stagger-grid" id="catalog-grid">
+          {catalogProducts.map((product) => (
+            <ProductCard product={product} description={product.description} extraClass="catalog-card-item" />
+          ))}
+        </div>
+
+        <div class="catalog-empty" id="catalog-empty" hidden>
+          <h3>Ничего не найдено</h3>
+          <p>Попробуйте изменить запрос, выбрать другую категорию или сбросить фильтры.</p>
+          <div class="catalog-empty__actions">
+            <a class="max-link" href="/catalog" data-reset-catalog>Сбросить фильтры</a>
+            <a class="cta-button" href={company.maxLink} target="_blank" rel="noreferrer">
+              Написать в MAX
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script is:inline>
+    const categorySelect = document.getElementById("catalog-category");
+    const searchInput = document.getElementById("catalog-search");
+    const emptyState = document.getElementById("catalog-empty");
+    const resultsSummary = document.getElementById("catalog-results");
+    const catalogGrid = document.getElementById("catalog-grid");
+    const items = Array.from(document.querySelectorAll(".catalog-card-item"));
+    const params = new URLSearchParams(window.location.search);
+    const categoryFromUrl = params.get("category");
+    const queryFromUrl = params.get("q");
+
+    const updateCatalogUrl = (query, category) => {
+      const nextUrl = new URL(window.location.href);
+
+      if (query) {
+        nextUrl.searchParams.set("q", query);
+      } else {
+        nextUrl.searchParams.delete("q");
+      }
+
+      if (category && category !== "all") {
+        nextUrl.searchParams.set("category", category);
+      } else {
+        nextUrl.searchParams.delete("category");
+      }
+
+      const nextSearch = nextUrl.searchParams.toString();
+      const nextHref = nextSearch ? `${nextUrl.pathname}?${nextSearch}` : nextUrl.pathname;
+
+      history.replaceState({}, "", nextHref);
+    };
+
+    const renderSummary = (visibleCount, query, category) => {
+      if (!resultsSummary) return;
+
+      const parts = [];
+      if (query) {
+        parts.push(`по запросу "${query}"`);
+      }
+
+      if (category !== "all" && categorySelect) {
+        const categoryLabel = categorySelect.options[categorySelect.selectedIndex]?.textContent?.trim();
+        if (categoryLabel) {
+          parts.push(`в категории "${categoryLabel}"`);
+        }
+      }
+
+      resultsSummary.textContent = `Показано ${visibleCount} из ${items.length} товаров${
+        parts.length ? ` ${parts.join(" ")}` : ""
+      }.`;
+    };
+
+    const syncCatalog = ({ updateUrl = true } = {}) => {
+      if (!searchInput || !categorySelect || !emptyState || !catalogGrid || !items.length) return;
+
+      const query = searchInput.value.trim().toLowerCase();
+      const category = categorySelect.value || "all";
+      let visibleCount = 0;
+
+      items.forEach((item) => {
+        const haystack = (item.dataset.search || "").toLowerCase();
+        const bySearch = !query || haystack.includes(query);
+        const byCategory = category === "all" || item.dataset.category === category;
+        const isVisible = bySearch && byCategory;
+
+        item.style.display = isVisible ? "" : "none";
+        if (isVisible) visibleCount += 1;
+      });
+
+      emptyState.hidden = visibleCount !== 0;
+      renderSummary(visibleCount, searchInput.value.trim(), category);
+
+      if (updateUrl) {
+        updateCatalogUrl(searchInput.value.trim(), category);
+      }
+    };
+
+    if (searchInput && queryFromUrl) {
+      searchInput.value = queryFromUrl;
+    }
+
+    if (categorySelect && categoryFromUrl) {
+      categorySelect.value = categoryFromUrl;
+    }
+
+    searchInput?.addEventListener("input", () => syncCatalog());
+    categorySelect?.addEventListener("change", () => syncCatalog());
+
+    document.querySelectorAll("[data-filter-link]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const value = link.dataset.filterLink;
+        if (!value || !categorySelect) return;
+
+        event.preventDefault();
+        categorySelect.value = value;
+        syncCatalog();
+      });
+    });
+
+    document.querySelector("[data-reset-catalog]")?.addEventListener("click", (event) => {
+      event.preventDefault();
+      if (!searchInput || !categorySelect) return;
+
+      searchInput.value = "";
+      categorySelect.value = "all";
+      syncCatalog();
+    });
+
+    syncCatalog({ updateUrl: false });
+  </script>
+</MainLayout>

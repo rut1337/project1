@@ -1,0 +1,25 @@
+{
+  "name": "baza-snabzheniya-yug-site",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "clean": "node -e \"const fs=require('fs');['.astro','dist'].forEach((path)=>fs.rmSync(path,{recursive:true,force:true}));\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "Astro catalog site for База Снабжения Юг",
+  "packageManager": "pnpm@11.5.2+sha512.71c631e382066efc25625d5cf029075de07b61b37f6e27350fbd84b1bda5864c8c1967adc280776b45c30a715c0359a3be08fef42d5bb09e2b99029979692916",
+  "dependencies": {
+    "astro": "^6.4.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "typescript": "^6.0.3"
+  }
+}

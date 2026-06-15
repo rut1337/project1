@@ -1,0 +1,110 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import { company } from "../data/site.js";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: `Доставка - ${company.name}`,
+  description: "Условия отгрузки, самовывоза и доставки по Краснодару и регионам России.",
+};
+
+const options = [
+  ["Самовывоз", "Подходит для клиентов из Краснодара и ближайших районов, когда важно быстро получить товар со склада."],
+  ["Доставка по городу", "Удобный формат для предприятий, которым нужен понятный и быстрый сценарий снабжения без лишних перемещений."],
+  ["Отправка по России", "Работаем через транспортные компании с согласованием сроков, объема и формата упаковки."],
+];
+
+const steps = [
+  ["1", "Заявка", "Уточняем позиции, объем, сроки и адрес поставки."],
+  ["2", "Подтверждение", "Согласуем наличие, комплектацию и способ получения."],
+  ["3", "Подготовка", "Комплектуем заказ и готовим документы к выдаче или отправке."],
+  ["4", "Передача", "Выдаем со склада или передаем в транспортную компанию."],
+];
+---
+
+<MainLayout active="delivery" title="Доставка" description="Самовывоз, доставка по Краснодару и отправка по России через транспортные компании." schema={schema}>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-panel reveal">
+        <h1>Доставка</h1>
+        <p class="lead">
+          Организуем самовывоз, доставку по Краснодару и отправку по России. Менеджер помогает
+          согласовать сроки, объем, формат отгрузки и удобный способ получения.
+        </p>
+        <div class="pill-row">
+          <span class="pill-link">Самовывоз со склада</span>
+          <span class="pill-link">Доставка по Краснодару</span>
+          <span class="pill-link">Отправка по России</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="reveal">Варианты получения</h2>
+      <div class="delivery-grid stagger-grid">
+        {options.map(([title, text]) => (
+          <article class="card reveal">
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="reveal">Как проходит отгрузка</h2>
+      <div class="delivery-steps stagger-grid">
+        {steps.map(([index, title, text]) => (
+          <article class="card reveal">
+            <span class="step-index">{index}</span>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="seo-grid">
+        <article class="seo-card reveal">
+          <h2>Условия поставки</h2>
+          <p>
+            Мы подбираем удобный способ получения в зависимости от объема заказа, срочности и
+            региона поставки. Можно согласовать как самовывоз, так и доставку по городу или
+            отправку через транспортную компанию.
+          </p>
+          <p>
+            Чтобы ускорить обработку заявки, лучше сразу указать нужные позиции, количество, город
+            доставки и желаемые сроки.
+          </p>
+        </article>
+        <aside class="seo-card reveal">
+          <h3>Что уточняем при логистике</h3>
+          <ul class="seo-list">
+            <li>Адрес и город получения.</li>
+            <li>Срочность и желаемую дату отгрузки.</li>
+            <li>Формат: самовывоз, городская доставка или ТК.</li>
+            <li>Состав заказа и объем поставки.</li>
+          </ul>
+          <div class="card-actions">
+            <a class="max-link" href={company.maxLink} target="_blank" rel="noreferrer">Написать в MAX</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="cta-strip reveal">
+        <div>
+          <h2>Нужны точные сроки и условия?</h2>
+          <p>Оставьте запрос, и менеджер уточнит наличие, срок поставки и удобный способ получения заказа.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="cta-button" href={company.phoneHref}>Позвонить менеджеру</a>
+          <a class="max-link" href={company.maxLink} target="_blank" rel="noreferrer">Написать в MAX</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</MainLayout>

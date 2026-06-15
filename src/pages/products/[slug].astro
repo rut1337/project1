@@ -1,0 +1,172 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { company } from "../../data/site.js";
+import { catalogProducts, getCatalogCategory } from "../../data/catalog.js";
+import { getProductImage } from "../../data/productImages.js";
+
+export function getStaticPaths() {
+  return catalogProducts.map((product) => ({
+    params: { slug: product.slug },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+const category = getCatalogCategory(product.categorySlug);
+const productImage = getProductImage(product);
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Product",
+      name: product.title,
+      category: product.sectionLabel,
+      description: product.description,
+      ...(productImage ? { image: productImage } : {}),
+      brand: {
+        "@type": "Brand",
+        name: company.name,
+      },
+      offers: {
+        "@type": "Offer",
+        priceCurrency: "RUB",
+        price: (product.price || "").replace(/[^\d]/g, "") || "0",
+        availability: "https://schema.org/InStock",
+      },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: product.faq.map(([question, answer]) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: answer,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<MainLayout active="catalog" title={product.title} description={product.description} schema={schema}>
+  <main class="wrap">
+    <section class="section">
+      <div class="breadcrumbs reveal">
+        <a href="/">Главная</a>
+        <span>/</span>
+        <a href="/catalog">Каталог товаров</a>
+        {category && (
+          <>
+            <span>/</span>
+            <a href={`/categories/${category.slug}`}>{category.title}</a>
+          </>
+        )}
+        <strong>{product.title}</strong>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="product-layout">
+        <article class="panel reveal">
+          <div class="product-visual">
+            {productImage ? (
+              <img src={productImage} alt={product.title} loading="eager" />
+            ) : (
+              <>
+                <div class="visual-shape visual-shape--1"></div>
+                <div class="visual-shape visual-shape--2"></div>
+                <div class="visual-shape visual-shape--3"></div>
+              </>
+            )}
+          </div>
+        </article>
+
+        <aside class="detail-card reveal">
+          <div>
+            <span class="eyebrow">{product.sectionLabel}</span>
+            <h1 style="max-width:none;">{product.title}</h1>
+            <p class="lead">{product.description}</p>
+          </div>
+
+          <div class="price-box">
+            <strong>{product.price}</strong>
+            <span>{product.heroNote}</span>
+          </div>
+
+          <div class="stock-list">
+            {product.variants.map((variant) => (
+              <div class="stock-item">
+                <strong>{variant.title}</strong>
+                <span>{variant.text}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="action-row">
+            <a class="action" href={company.phoneHref}>Позвонить менеджеру</a>
+            <a class="max-link" href={company.maxLink} target="_blank" rel="noreferrer">Написать в MAX</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="spec-table reveal">
+        <h2>Технические характеристики</h2>
+        <table class="spec-table__table">
+          {product.specs.map(([name, value]) => (
+            <tr>
+              <th>{name}</th>
+              <td>{value}</td>
+            </tr>
+          ))}
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="reveal">Варианты поставки</h2>
+      <div class="variants stagger-grid">
+        {product.variants.map((variant) => (
+          <article class="variant-card reveal">
+            <h3>{variant.title}</h3>
+            <p>{variant.text}</p>
+            <div class="variant-meta">
+              {variant.meta.map((item) => <span>{item}</span>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="seo-grid">
+        <article class="seo-card reveal">
+          <h3>Где используется</h3>
+          <ul class="seo-list">
+            {product.useCases.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+        <aside class="seo-card reveal">
+          <h3>Частые вопросы</h3>
+          <ul class="seo-list">
+            {product.faq.map(([question]) => <li>{question}</li>)}
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="faq-grid stagger-grid">
+        {product.faq.map(([question, answer]) => (
+          <article class="faq-item card reveal">
+            <h3>{question}</h3>
+            <p>{answer}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+</MainLayout>

@@ -1,0 +1,150 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import { company } from "../data/site.js";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: `О компании - ${company.name}`,
+  description: "Информация о компании, направления поставки и отзывы клиентов.",
+};
+---
+
+<MainLayout active="about" title="О компании" description="Комплексное снабжение предприятий РТИ, асбестотехническими, полимерными материалами и комплектующими." schema={schema}>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-panel reveal">
+        <h1>О компании</h1>
+        <p class="lead">
+          {company.name} специализируется на комплексном снабжении предприятий резинотехническими,
+          асбестотехническими, полимерными и сопутствующими материалами.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="seo-grid">
+        <article class="card reveal">
+          <h3>Кто мы</h3>
+          <p>
+            Работаем с производственными, сервисными и монтажными компаниями, помогаем подбирать
+            материалы под задачу и организуем поставки с учетом сроков, объема и специфики
+            оборудования.
+          </p>
+        </article>
+        <article class="card reveal">
+          <h3>Что важно клиентам</h3>
+          <p>
+            Прямые поставки, широкий ассортимент, работа с наличием и под заказ, а также понятная
+            и быстрая коммуникация по рабочим вопросам.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="reveal">Основные направления поставки</h2>
+      <div class="grid-3 stagger-grid">
+        <article class="card reveal">
+          <h3>РТИ и комплектующие</h3>
+          <p>Рукава, ремни, манжеты, техпластины и соединительные элементы для технических задач.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Асбестотехническая группа</h3>
+          <p>Паронит, набивки, шнуры, каболка и другие материалы для уплотнений и обслуживания узлов.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Полимеры и изоляция</h3>
+          <p>Капролон, фторопласт, текстолит, оргстекло и сопутствующие инженерные материалы.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="seo-grid">
+        <article class="seo-card reveal">
+          <h2>Компания как партнер по снабжению</h2>
+          <p>
+            Для клиентов важны не только цена, но и понятный формат работы: быстрый ответ, помощь
+            в подборе, прозрачность по наличию и возможность согласовать поставку под конкретную
+            задачу.
+          </p>
+          <p>
+            Мы стараемся выстраивать работу так, чтобы клиент быстро получал нужную информацию и
+            удобный вариант решения по своему запросу.
+          </p>
+        </article>
+        <aside class="seo-card reveal">
+          <h3>С чем чаще всего к нам обращаются</h3>
+          <ul class="seo-list">
+            <li>Подбор аналогов и замен по ГОСТ и размерам.</li>
+            <li>Поиск материалов под производство и ремонт.</li>
+            <li>Уточнение наличия и сроков поставки.</li>
+            <li>Комплексное снабжение под регулярные закупки.</li>
+          </ul>
+          <div class="card-actions">
+            <a class="max-link" href={company.maxLink} target="_blank" rel="noreferrer">Написать в MAX</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="reveal">Отзывы клиентов</h2>
+      <div class="review-grid review-grid--stack">
+        <article class="card reveal">
+          <h3>Что отмечают клиенты</h3>
+          <p>
+            С нами работают, когда важны понятная коммуникация, быстрый ответ по наличию и помощь
+            в подборе технических материалов под конкретную задачу.
+          </p>
+          <ul class="seo-list">
+            <li>Быстрая обратная связь по заявкам.</li>
+            <li>Поставки для предприятий и сервисных компаний.</li>
+            <li>Подбор позиций под производство и обслуживание.</li>
+          </ul>
+        </article>
+        <div class="reviews-widget reveal">
+          <div class="reviews-widget__frame">
+            <iframe src="https://yandex.ru/maps-reviews-widget/1097506802?comments" loading="lazy" title="Отзывы"></iframe>
+          </div>
+          <aside class="reviews-widget__aside">
+            <h3>Почему к нам возвращаются</h3>
+            <p>
+              Клиенты отмечают оперативную обратную связь, помощь в подборе материалов и аккуратную организацию поставки
+              под реальные задачи предприятий и сервиса.
+            </p>
+            <ul class="seo-list">
+              <li>Быстро отвечаем по наличию и срокам.</li>
+              <li>Помогаем подобрать подходящую позицию.</li>
+              <li>Сопровождаем заказ до получения.</li>
+            </ul>
+            <div class="card-actions">
+              <a
+                class="max-link"
+                href="https://yandex.ru/maps/org/resurs_snab/1097506802/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Смотреть отзывы на Яндекс Картах
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="cta-strip reveal">
+        <div>
+          <h2>Нужна консультация по ассортименту?</h2>
+          <p>Менеджер поможет подобрать позиции, уточнить наличие и оформить заказ под нужную задачу.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="cta-button" href={company.phoneHref}>Позвонить менеджеру</a>
+          <a class="max-link" href={company.maxLink} target="_blank" rel="noreferrer">Написать в MAX</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</MainLayout>

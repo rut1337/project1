@@ -1,0 +1,96 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import { company } from "../data/site.js";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  name: `Контакты - ${company.name}`,
+  description: "Телефоны, почта, адрес и удобный путь к связи с менеджером.",
+};
+---
+
+<MainLayout active="contacts" title="Контакты" description="Телефоны, почта, адрес и карта для связи с компанией База Снабжения Юг." schema={schema}>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-panel reveal">
+        <h1>Контакты</h1>
+        <p class="lead">
+          Быстрый способ связаться с менеджером по наличию, стоимости, подбору и условиям поставки.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="contact-grid stagger-grid">
+        <article class="card reveal contact-card">
+          <h3>Телефоны</h3>
+          <div class="contact-card__list">
+            {company.phoneLinks.map((phone) => (
+              <a class="contact-link" href={phone.href}>{phone.label}</a>
+            ))}
+          </div>
+        </article>
+        <article class="card reveal contact-card">
+          <h3>Почта</h3>
+          <div class="contact-card__list">
+            {company.emailLinks.map((email) => (
+              <a class="contact-link" href={email.href}>{email.label}</a>
+            ))}
+          </div>
+        </article>
+        <article class="card reveal contact-card">
+          <h3>Адрес</h3>
+          <div class="contact-card__list">
+            <a class="contact-link" href={company.mapLink} target="_blank" rel="noreferrer">
+              {company.address}
+            </a>
+            <a class="contact-link" href={company.mapLink2} target="_blank" rel="noreferrer">
+              {company.address2}
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="seo-grid seo-grid--map">
+        <div class="map-embed reveal">
+          <iframe
+            src="https://yandex.ru/map-widget/v1/?from=mapframe&ll=39.062886%2C45.038086&mode=search&oid=1097506802&ol=biz&z=17"
+            loading="lazy"
+            title="Карта офиса"
+          ></iframe>
+        </div>
+        <article class="seo-card reveal">
+          <h3>Как удобнее обращаться</h3>
+          <p>
+            Для быстрого ответа лучше сразу указать товар, размер, количество, город поставки и
+            желаемый формат получения. Так менеджер быстрее уточнит наличие, стоимость и сроки.
+          </p>
+          <p>
+            Если задача нестандартная, можно сразу позвонить менеджеру, написать в MAX или
+            отправить параметры на почту.
+          </p>
+          <div class="card-actions">
+            <a class="cta-button" href={company.phoneHref}>Позвонить менеджеру</a>
+            <a class="max-link" href={company.maxLink} target="_blank" rel="noreferrer">Написать в MAX</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="cta-strip reveal">
+        <div>
+          <h2>Нужен быстрый ответ менеджера?</h2>
+          <p>Свяжемся, уточним позицию, наличие, цену и подходящий сценарий поставки под ваш запрос.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="cta-button" href={company.phoneHref}>Позвонить менеджеру</a>
+          <a class="max-link" href={company.maxLink} target="_blank" rel="noreferrer">Написать в MAX</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</MainLayout>

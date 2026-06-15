@@ -1,0 +1,196 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { company, homeFaq, products } from "../data/site.js";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: company.name,
+      url: company.siteUrl,
+      logo: `${company.siteUrl}${company.ogImage}`,
+      telephone: ["+7-918-471-28-26", "+7-961-523-51-03"],
+      email: company.email,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "\u0443\u043b. \u041d\u043e\u0432\u043e\u0440\u043e\u0441\u0441\u0438\u0439\u0441\u043a\u0430\u044f, 236, \u043f\u043e\u043c\u0435\u0449. 14",
+        addressLocality: "\u041a\u0440\u0430\u0441\u043d\u043e\u0434\u0430\u0440",
+        addressCountry: "RU",
+      },
+    },
+    {
+      "@type": "WebSite",
+      name: company.name,
+      url: company.siteUrl,
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${company.siteUrl}/catalog?q={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
+    {
+      "@type": "WebPage",
+      name: `\u0413\u043b\u0430\u0432\u043d\u0430\u044f - ${company.name}`,
+      description:
+        "\u041f\u043e\u0441\u0442\u0430\u0432\u043a\u0438 \u0442\u0435\u0445\u043d\u0438\u0447\u0435\u0441\u043a\u0438\u0445 \u043c\u0430\u0442\u0435\u0440\u0438\u0430\u043b\u043e\u0432, \u0420\u0422\u0418, \u043f\u0430\u0440\u043e\u043d\u0438\u0442\u0430, \u043f\u043e\u043b\u0438\u043c\u0435\u0440\u043e\u0432 \u0438 \u043a\u043e\u043c\u043f\u043b\u0435\u043a\u0442\u0443\u044e\u0449\u0438\u0445 \u0434\u043b\u044f \u043f\u0440\u0435\u0434\u043f\u0440\u0438\u044f\u0442\u0438\u0439 \u0438 \u0441\u0435\u0440\u0432\u0438\u0441\u043d\u044b\u0445 \u043a\u043e\u043c\u043f\u0430\u043d\u0438\u0439.",
+    },
+  ],
+};
+
+const featuredProducts = products.filter((item) =>
+  ["asbokarton-kaon", "paronit-pon-b", "kaprolon-poliamid-6", "ftoroplast"].includes(item.slug),
+);
+---
+
+<MainLayout
+  active="home"
+  title=""
+  description="Поставки РТИ, асбестотехнических и полимерных материалов для предприятий Краснодара и Юга России. Наличие, подбор, поставка под заказ."
+  schema={schema}
+>
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-banner reveal">
+        <div class="hero-banner__grid">
+          <div>
+            <div class="hero-badge">Надежный поставщик для B2B-клиентов</div>
+            <h1>Каталог технических материалов для производства и сервиса</h1>
+            <p>
+              Поставляем резинотехнические, асбестотехнические и полимерные материалы для
+              предприятий, сервисных компаний и производственных задач. Работаем с наличием,
+              подбором и поставками под заказ.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn--primary" href="/catalog">Открыть каталог</a>
+              <a class="btn btn--secondary" href={company.phoneHref}>Позвонить менеджеру</a>
+            </div>
+          </div>
+          <div class="hero-side">
+            <div class="info-card">
+              <h3>Почему с нами удобно работать</h3>
+              <div class="benefits-grid">
+                <div class="benefit">
+                  <strong>100+</strong>
+                  <span>товарных направлений и технических позиций</span>
+                </div>
+                <div class="benefit">
+                  <strong>24 ч</strong>
+                  <span>на обработку заявки и уточнение наличия</span>
+                </div>
+                <div class="benefit">
+                  <strong>B2B</strong>
+                  <span>работаем с предприятиями, сервисом и монтажом</span>
+                </div>
+                <div class="benefit">
+                  <strong>Юг РФ</strong>
+                  <span>отгрузка по Краснодару и регионам России</span>
+                </div>
+              </div>
+            </div>
+            <div class="info-card">
+              <h3>Быстрый контакт</h3>
+              <div class="info-list">
+                <div class="info-row">
+                  <a class="hero-contact-link" href={company.phoneLinks[0].href}>
+                    <small>Телефон</small>
+                    <strong>{company.phoneLinks[0].label}</strong>
+                  </a>
+                  <a class="hero-contact-link" href={company.emailLinks[0].href}>
+                    <small>Почта</small>
+                    <strong>{company.emailLinks[0].label}</strong>
+                  </a>
+                </div>
+                <div class="card-actions" style="padding-top:0;">
+                  <a class="cta-button" href={company.phoneHref}>Позвонить менеджеру</a>
+                  <a class="max-link" href={company.maxLink} target="_blank" rel="noreferrer">Написать в MAX</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="section">
+      <div class="section-head reveal">
+        <div>
+          <h2>Популярные позиции</h2>
+          <p>
+            Товары, по которым чаще всего обращаются за наличием, подбором и условиями поставки.
+          </p>
+        </div>
+        <a class="section-link" href="/catalog">Перейти в каталог</a>
+      </div>
+      <div class="grid-4 stagger-grid">
+        {featuredProducts.map((product) => <ProductCard product={product} />)}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="seo-grid">
+        <article class="card reveal">
+          <h2>Поставки для предприятий и сервиса</h2>
+          <p>
+            Мы помогаем подобрать технические материалы под конкретную задачу: от стандартных
+            складских позиций до поставок под заказ. Ориентируемся на удобство, понятную
+            коммуникацию и реальные сроки.
+          </p>
+          <p>
+            Если нужен быстрый ответ по наличию, цене или формату поставки, менеджер уточнит
+            информацию и предложит подходящий вариант под ваш запрос.
+          </p>
+        </article>
+        <aside class="card reveal">
+          <h3>Что обычно важно клиенту</h3>
+          <ul class="seo-list">
+            <li>Широкий ассортимент и поставка под задачу.</li>
+            <li>Быстрое уточнение наличия и стоимости.</li>
+            <li>Понятная логистика и прямой контакт с менеджером.</li>
+            <li>Подбор подходящей позиции или аналога.</li>
+          </ul>
+          <div class="card-actions">
+            <a class="max-link" href={company.maxLink} target="_blank" rel="noreferrer">Написать в MAX</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head reveal">
+        <div>
+          <h2>Частые вопросы</h2>
+          <p>Базовые вопросы, которые обычно возникают до звонка или оформления запроса.</p>
+        </div>
+      </div>
+      <div class="faq-grid stagger-grid">
+        {
+          homeFaq.map(([question, answer]) => (
+            <article class="faq-item card reveal">
+              <h3>{question}</h3>
+              <p>{answer}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="cta reveal">
+        <div>
+          <h2>Нужен быстрый ответ по наличию и цене?</h2>
+          <p>
+            Свяжитесь с менеджером, чтобы уточнить остатки, подобрать нужный материал и
+            согласовать поставку под вашу задачу.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a class="cta-button" href={company.phoneHref}>Позвонить менеджеру</a>
+          <a class="max-link" href={company.maxLink} target="_blank" rel="noreferrer">Написать в MAX</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</MainLayout>

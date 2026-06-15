@@ -1,0 +1,81 @@
+---
+import { company } from "../data/site.js";
+
+const {
+  label = company.phoneLinks[0]?.label ?? "",
+  className = "",
+  phoneLinks = company.phoneLinks,
+  ariaLabel = label || "Телефон менеджера",
+  eyebrow = "",
+  iconSrc = "",
+  iconAlt = "",
+  iconClassName = "",
+  iconOnly = false,
+  panelTitle,
+  copyLabel = "Скопировать",
+} = Astro.props;
+
+const phones = (Array.isArray(phoneLinks) && phoneLinks.length ? phoneLinks : company.phoneLinks).map((phone) => ({
+  ...phone,
+  copyValue: phone.href.replace("tel:", ""),
+}));
+
+const mobileHref = phones[0]?.href ?? company.phoneHref;
+const resolvedPanelTitle =
+  panelTitle ?? (phones.length > 1 ? "Телефоны менеджера" : "Телефон менеджера");
+
+const renderAsRichText = Boolean(eyebrow);
+const renderAsIcon = Boolean(iconSrc);
+---
+
+<a class:list={[className, "phone-action", "phone-action__mobile"]} href={mobileHref} aria-label={ariaLabel}>
+  {
+    renderAsIcon ? (
+      <img class:list={["phone-action__icon", iconClassName]} src={iconSrc} alt={iconAlt} aria-hidden={iconAlt ? undefined : "true"} />
+    ) : renderAsRichText ? (
+      <>
+        <small>{eyebrow}</small>
+        <strong>{label}</strong>
+      </>
+    ) : (
+      label
+    )
+  }
+</a>
+
+<details class="phone-action phone-action__desktop" data-phone-details>
+  <summary class:list={[className, "phone-action__trigger", iconOnly && "phone-action__trigger--icon"]} aria-label={ariaLabel}>
+    {
+      renderAsIcon ? (
+        <img class:list={["phone-action__icon", iconClassName]} src={iconSrc} alt={iconAlt} aria-hidden={iconAlt ? undefined : "true"} />
+      ) : renderAsRichText ? (
+        <>
+          <small>{eyebrow}</small>
+          <strong>{label}</strong>
+        </>
+      ) : (
+        label
+      )
+    }
+  </summary>
+  <div class="phone-action__panel" role="dialog" aria-label={resolvedPanelTitle}>
+    <p class="phone-action__title">{resolvedPanelTitle}</p>
+    <ul class="phone-action__list">
+      {
+        phones.map((phone) => (
+          <li class="phone-action__item">
+            <span class="phone-action__number">{phone.label}</span>
+            <button
+              class="phone-action__copy"
+              type="button"
+              data-copy-phone={phone.copyValue}
+              data-copy-default={copyLabel}
+            >
+              {copyLabel}
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</details>
